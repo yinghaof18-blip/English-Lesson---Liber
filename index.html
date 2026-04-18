@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 8 English School Event Lesson</title>
+  <style>
+    :root{
+      --bg:#f4f8f1;
+      --card:#ffffff;
+      --soft:#e7f1e3;
+      --line:#bfd3b8;
+      --green:#5d8a5a;
+      --dark:#244b33;
+      --text:#1f2d24;
+      --muted:#5d6f62;
+      --accent:#dff0da;
+      --wrong:#fff1ef;
+      --shadow:0 12px 30px rgba(36,75,51,0.08);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#f7fbf5 0%, #edf5ea 100%);
+      color:var(--text);
+    }
+    .shell{
+      max-width:980px;
+      margin:28px auto;
+      padding:0 18px 28px;
+    }
+    .topbar{
+      background:rgba(255,255,255,0.88);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px 18px;
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+      backdrop-filter:blur(6px);
+    }
+    .toprow{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:12px;
+    }
+    .lesson-title{
+      margin:0;
+      font-size:20px;
+      font-weight:800;
+      color:var(--dark);
+    }
+    .page-tag{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:700;
+    }
+    .progress-track{
+      height:12px;
+      background:#e5eee1;
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .progress-fill{
+      height:100%;
+      background:linear-gradient(90deg,#7fb77e 0%, #4f7f5f 100%);
+      border-radius:999px;
+      transition:width .25s ease;
+    }
+    .page{
+      background:rgba(255,255,255,0.92);
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      min-height:700px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:20px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-block;
+      background:var(--soft);
+      border:1px solid var(--line);
+      color:var(--dark);
+      font-weight:700;
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+      margin-bottom:14px;
+    }
+    h1,h2,h3,h4,p{margin:0}
+    h1{font-size:42px;line-height:1.15;color:var(--dark);margin-bottom:14px}
+    h2{font-size:34px;line-height:1.2;color:var(--dark);margin-bottom:12px}
+    h3{font-size:24px;line-height:1.25;color:var(--dark);margin-bottom:10px}
+    h4{font-size:18px;line-height:1.3;color:var(--dark);margin-bottom:8px}
+    .subtext{font-size:18px;line-height:1.65;color:var(--muted)}
+    .hero-card,.card,.question-card,.mini-card,.dialogue-card,.pattern-box,.task-box{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:0 8px 20px rgba(36,75,51,0.05);
+    }
+    .hero-card{padding:22px;background:linear-gradient(180deg,#eff8ec 0%, #ffffff 100%)}
+    .scene-box{margin:16px 0;background:linear-gradient(180deg,#f4fbf5 0%, #e6f4e8 100%);border:2px solid var(--line-soft);border-radius:22px;padding:12px}
+    .scene-box svg{width:100%;height:auto;display:block}
+    .mini-art-row{display:flex;justify-content:center;gap:10px;margin:12px 0 6px}
+    .mini-art{width:42px;height:42px;border-radius:14px;border:2px solid var(--line-soft);background:#f4fbf5;display:flex;align-items:center;justify-content:center;font-size:22px}
+    .card,.question-card,.mini-card,.dialogue-card,.pattern-box,.task-box{padding:20px}
+    .info-list{
+      margin-top:16px;
+      display:grid;
+      gap:10px;
+    }
+    .info-item{
+      background:#f4faf1;
+      border:1px solid #dbe9d7;
+      border-radius:18px;
+      padding:12px 14px;
+      font-size:16px;
+      line-height:1.55;
+    }
+    .button-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+    button{
+      border:none;
+      border-radius:16px;
+      padding:14px 22px;
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    button:hover{transform:translateY(-1px)}
+    .primary-btn{
+      background:linear-gradient(180deg,#6fa56d 0%, #537e51 100%);
+      color:#fff;
+      box-shadow:0 10px 18px rgba(79,127,95,.18);
+    }
+    .secondary-btn{
+      background:#ffffff;
+      color:var(--dark);
+      border:2px solid #7fa57b;
+    }
+    .ghost-btn{
+      background:#eef6ea;
+      color:var(--dark);
+      border:1px solid #cddfca;
+      font-weight:700;
+    }
+    .nav-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-top:24px;
+    }
+    .two-col,.content-grid,.practice-grid,.finish-grid,.pattern-grid{
+      display:grid;
+      gap:18px;
+    }
+    .two-col,.content-grid,.finish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .practice-grid,.pattern-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dialogue-lines{display:grid;gap:12px;margin-top:16px}
+    .line{
+      background:#f7fbf5;
+      border:1px solid #d7e6d3;
+      border-radius:18px;
+      padding:14px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .line strong{display:block;margin-bottom:4px;color:var(--dark)}
+    .line p{font-size:16px;line-height:1.55;color:var(--text)}
+    .line-btn{
+      padding:10px 14px;
+      min-width:88px;
+      font-size:15px;
+      border-radius:14px;
+      background:#ffffff;
+      color:var(--dark);
+      border:1px solid #a7c2a2;
+      font-weight:800;
+      flex-shrink:0;
+    }
+    .question-label{
+      display:inline-block;
+      background:#eef6ea;
+      color:var(--dark);
+      border:1px solid #cfe1ca;
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:12px;
+    }
+    .choices{display:grid;gap:12px;margin-top:16px}
+    .choice-btn{
+      width:100%;
+      text-align:left;
+      background:#fff;
+      color:var(--text);
+      border:2px solid #d4e3d1;
+      border-radius:18px;
+      padding:16px 18px;
+      font-size:17px;
+      font-weight:600;
+      box-shadow:none;
+    }
+    .choice-btn.selected{border-color:#6e9f6c;background:#eef8eb}
+    .feedback{
+      margin-top:16px;
+      padding:16px 18px;
+      border-radius:18px;
+      font-size:17px;
+      line-height:1.6;
+      display:none;
+      border:1px solid #cfe2cb;
+      background:var(--accent);
+    }
+    .feedback.show{display:block}
+    .feedback.wrong{background:var(--wrong);border-color:#efc9c2}
+    .mini-note{
+      margin-top:16px;
+      padding:16px 18px;
+      border-radius:18px;
+      background:#f3f8ef;
+      border:1px dashed #b8cfb2;
+      font-size:16px;
+      line-height:1.6;
+    }
+    .pattern-box p,.task-box p,.card p,.question-card p,.mini-card p{font-size:17px;line-height:1.65}
+    .example{color:var(--green);font-weight:700}
+    .summary-list{padding-left:20px;margin:0}
+    .summary-list li{margin:10px 0;font-size:17px;line-height:1.55}
+    .mt16{margin-top:16px}
+    .mt20{margin-top:20px}
+    .mt24{margin-top:24px}
+    .mb8{margin-bottom:8px}
+    .status-box{
+      background:#eff7ec;
+      border:1px solid #cfe1cb;
+      border-radius:18px;
+      padding:14px 16px;
+      margin-top:16px;
+      font-size:16px;
+      line-height:1.6;
+      color:var(--dark);
+    }
+    @media (max-width: 840px){
+      .hero,.two-col,.content-grid,.practice-grid,.finish-grid,.pattern-grid{grid-template-columns:1fr}
+      .page{padding:22px}
+      h1{font-size:34px}
+      h2{font-size:28px}
+    }
+    @media (max-width: 560px){
+      .toprow,.nav-row{flex-direction:column;align-items:stretch}
+      .button-row{flex-direction:column}
+      button{width:100%}
+      .line{flex-direction:column}
+      .line-btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="app"></div>
+
+  <script>
+    const AUDIO = {
+      greeting: 'audio/01_greeting.mp3',
+      reply: 'audio/02_reply.mp3',
+      question_what: 'audio/03_question_what.mp3',
+      answer_what: 'audio/04_answer_what.mp3',
+      question_when: 'audio/05_question_when.mp3',
+      answer_when: 'audio/06_answer_when.mp3',
+      question_where: 'audio/07_question_where.mp3',
+      answer_where: 'audio/08_answer_where.mp3',
+      question_who: 'audio/09_question_who.mp3',
+      answer_who: 'audio/10_answer_who.mp3',
+      question_join: 'audio/11_question_join.mp3',
+      answer_join: 'audio/12_answer_join.mp3',
+      question_reason: 'audio/13_question_reason.mp3',
+      answer_reason: 'audio/14_answer_reason.mp3',
+      question_bring: 'audio/15_question_bring.mp3',
+      answer_bring: 'audio/16_answer_bring.mp3'
+    };
+
+    const dialogue1 = [
+      { speaker: 'Tom', text: 'Good morning, Lily.', audio: 'greeting' },
+      { speaker: 'Lily', text: 'Good morning, Tom.', audio: 'reply' },
+      { speaker: 'Tom', text: 'What is the school event this afternoon?', audio: 'question_what' },
+      { speaker: 'Lily', text: 'It is the English reading day activity.', audio: 'answer_what' },
+      { speaker: 'Tom', text: 'When is the activity?', audio: 'question_when' },
+      { speaker: 'Lily', text: 'It starts at two thirty in the afternoon.', audio: 'answer_when' },
+      { speaker: 'Tom', text: 'Where is the activity?', audio: 'question_where' },
+      { speaker: 'Lily', text: 'It is in the school library.', audio: 'answer_where' },
+      { speaker: 'Tom', text: 'Who can join the activity?', audio: 'question_who' },
+      { speaker: 'Lily', text: 'All Grade Eight students can join it.', audio: 'answer_who' }
+    ];
+
+    const dialogue2 = [
+      { speaker: 'Tom', text: 'Will you go to the activity?', audio: 'question_join' },
+      { speaker: 'Lily', text: 'Yes, I will go with my classmates.', audio: 'answer_join' },
+      { speaker: 'Tom', text: 'Why do you want to go?', audio: 'question_reason' },
+      { speaker: 'Lily', text: 'Because I want to read and share books.', audio: 'answer_reason' },
+      { speaker: 'Tom', text: 'What will you bring?', audio: 'question_bring' },
+      { speaker: 'Lily', text: 'I will bring my favorite story book.', audio: 'answer_bring' }
+    ];
+
+    const pages = 12;
+    let currentPage = 0;
+    const selected = {};
+    let activeAudio = null;
+    let stopSequence = false;
+
+    function escapeHtml(text){
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function stopAudio(){
+      stopSequence = true;
+      if(activeAudio){
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+    }
+
+    function showAudioError(src){
+      const box = document.getElementById('audio-status');
+      if(box){
+        box.innerHTML = 'Audio file could not be loaded: <strong>' + escapeHtml(src) + '</strong><br>Please keep this HTML file and the <strong>audio</strong> folder in the same directory, and keep the file names exactly the same.';
+      } else {
+        alert('Audio file could not be loaded: ' + src + '\nPlease keep this HTML file and the audio folder in the same directory, and keep the file names exactly the same.');
+      }
+    }
+
+    function playAudio(key){
+      stopAudio();
+      stopSequence = false;
+      const src = AUDIO[key];
+      if(!src){
+        console.error('Missing audio key:', key);
+        return;
+      }
+      const audio = new Audio(src);
+      activeAudio = audio;
+      audio.onerror = () => showAudioError(src);
+      audio.play().catch(() => showAudioError(src));
+    }
+
+    async function playSequence(keys){
+      stopAudio();
+      stopSequence = false;
+      for(const key of keys){
+        if(stopSequence) return;
+        const src = AUDIO[key];
+        if(!src){
+          console.error('Missing audio key:', key);
+          return;
+        }
+        await new Promise((resolve) => {
+          const audio = new Audio(src);
+          activeAudio = audio;
+          audio.onerror = () => {
+            showAudioError(src);
+            resolve();
+          };
+          audio.onended = () => resolve();
+          audio.play().catch(() => {
+            showAudioError(src);
+            resolve();
+          });
+        });
+      }
+      activeAudio = null;
+    }
+
+    function pick(group, index){
+      selected[group] = index;
+      render();
+    }
+
+    function checkAnswer(group, correctIndex, correctText, wrongText){
+      const box = document.getElementById('feedback-' + group);
+      if(!box) return;
+      if(selected[group] === undefined){
+        box.className = 'feedback show wrong';
+        box.innerHTML = 'Please choose one answer first.';
+        return;
+      }
+      if(selected[group] === correctIndex){
+        box.className = 'feedback show';
+        box.innerHTML = correctText;
+      } else {
+        box.className = 'feedback show wrong';
+        box.innerHTML = wrongText;
+      }
+    }
+
+    function choiceButtons(group, options){
+      return `
+        <div class="choices">
+          ${options.map((option, index) => `
+            <button class="choice-btn ${selected[group] === index ? 'selected' : ''}" onclick="pick('${group}', ${index})">${escapeHtml(option)}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function feedbackBox(group){
+      return `<div class="feedback" id="feedback-${group}"></div>`;
+    }
+
+    function renderScene(type){
+      const scenes = {
+        school: `
+          <div class="scene-box">
+            <svg viewBox="0 0 520 240" role="img" aria-label="School illustration">
+              <rect x="0" y="0" width="520" height="240" rx="24" fill="#eef8ef"/>
+              <circle cx="70" cy="54" r="22" fill="#ffd76a"/>
+              <rect x="28" y="184" width="464" height="22" rx="11" fill="#b9ddb9"/>
+              <rect x="162" y="68" width="196" height="110" rx="12" fill="#ffffff" stroke="#2f6b42" stroke-width="4"/>
+              <polygon points="148,78 260,26 372,78" fill="#5aa56f"/>
+              <rect x="240" y="116" width="40" height="62" rx="8" fill="#8ec59a"/>
+              <rect x="188" y="94" width="36" height="24" rx="5" fill="#d8efe0"/>
+              <rect x="298" y="94" width="36" height="24" rx="5" fill="#d8efe0"/>
+              <rect x="390" y="90" width="20" height="88" rx="8" fill="#6a9b59"/>
+              <circle cx="400" cy="74" r="28" fill="#8bc58f"/>
+              <circle cx="108" cy="156" r="16" fill="#f1c27d"/>
+              <rect x="92" y="172" width="32" height="22" rx="10" fill="#f08d49"/>
+              <circle cx="432" cy="156" r="16" fill="#f1c27d"/>
+              <rect x="416" y="172" width="32" height="22" rx="10" fill="#4f9ac9"/>
+            </svg>
+          </div>`,
+        talk: `
+          <div class="scene-box">
+            <svg viewBox="0 0 520 220" role="img" aria-label="Students talking illustration">
+              <rect x="0" y="0" width="520" height="220" rx="24" fill="#eef8ef"/>
+              <rect x="44" y="34" width="168" height="54" rx="18" fill="#ffffff" stroke="#80b691" stroke-width="3"/>
+              <text x="128" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#1b532e">Who?</text>
+              <rect x="308" y="28" width="168" height="54" rx="18" fill="#ffffff" stroke="#80b691" stroke-width="3"/>
+              <text x="392" y="61" text-anchor="middle" font-size="24" font-weight="700" fill="#1b532e">When?</text>
+              <rect x="178" y="94" width="164" height="50" rx="18" fill="#ffffff" stroke="#80b691" stroke-width="3"/>
+              <text x="260" y="126" text-anchor="middle" font-size="22" font-weight="700" fill="#1b532e">Where?</text>
+              <circle cx="140" cy="162" r="22" fill="#f1c27d"/>
+              <rect x="116" y="186" width="48" height="20" rx="10" fill="#f08d49"/>
+              <circle cx="382" cy="162" r="22" fill="#f1c27d"/>
+              <rect x="358" y="186" width="48" height="20" rx="10" fill="#4f9ac9"/>
+            </svg>
+          </div>`,
+        finish: `
+          <div class="scene-box">
+            <svg viewBox="0 0 520 220" role="img" aria-label="Success illustration">
+              <rect x="0" y="0" width="520" height="220" rx="24" fill="#eef8ef"/>
+              <circle cx="260" cy="114" r="56" fill="#ffffff" stroke="#80b691" stroke-width="4"/>
+              <path d="M236 114l18 18 34-42" fill="none" stroke="#2f8f50" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <polygon points="102,52 112,76 138,76 116,92 124,118 102,102 80,118 88,92 66,76 92,76" fill="#ffd76a"/>
+              <polygon points="418,48 426,68 448,68 430,82 436,104 418,90 400,104 406,82 388,68 410,68" fill="#ffd76a"/>
+              <rect x="118" y="158" width="284" height="22" rx="11" fill="#b9ddb9"/>
+              <text x="260" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#1b532e">Great job!</text>
+            </svg>
+          </div>`
+      };
+      return scenes[type] || '';
+    }
+
+    function nav(prevPage, nextPage, nextText='Next Page'){
+      return `
+        <div class="nav-row">
+          ${prevPage === null ? '<div></div>' : `<button class="secondary-btn" onclick="goTo(${prevPage})">Back</button>`}
+          ${nextPage === null ? '<div></div>' : `<button class="primary-btn" onclick="goTo(${nextPage})">${nextText}</button>`}
+        </div>
+      `;
+    }
+
+    function goTo(page){
+      stopAudio();
+      currentPage = page;
+      render();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function lineBlock(item){
+      return `
+        <div class="line">
+          <div>
+            <strong>${escapeHtml(item.speaker)}</strong>
+            <p>${escapeHtml(item.text)}</p>
+          </div>
+          <button class="line-btn" onclick="playAudio('${item.audio}')">Play</button>
+        </div>
+      `;
+    }
+
+    function renderHome(){
+      return `
+        <div class="hero">
+          <div>
+            <div class="badge">Grade 8 English</div>
+            <h1>Ask the full question.<br>Give a complete answer.</h1>
+            <p class="subtext">This lesson uses one school event context. Students listen first. Then they answer questions, notice grammar, and speak with full simple sentences.</p>
+            <div class="button-row">
+              <button class="primary-btn" onclick="goTo(1)">Start Lesson</button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h3>Today’s focus</h3>
+            <div class="info-list">
+              <div class="info-item"><strong>Question words:</strong> what, when, where, who, why</div>
+              <div class="info-item"><strong>Answer form:</strong> full simple sentences</div>
+              <div class="info-item"><strong>Grammar:</strong> present facts, <strong>will</strong>, and <strong>because</strong></div>
+              <div class="info-item"><strong>Context:</strong> English reading day activity</div>
+            </div>
+            ${renderScene('school')}
+            <div class="status-box" id="audio-status">This version uses only the audio files in your <strong>audio</strong> folder.</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDialogueOne(){
+      return `
+        <div class="two-col">
+          <div class="dialogue-card">
+            <div class="badge">Dialogue 1</div>
+            <h2>English reading day information</h2>
+            <p class="subtext">Listen first. Read the lines while listening. This part teaches students how to ask about the event, the time, the place, and the people.</p>
+            <div class="button-row">
+              <button class="primary-btn" onclick="playSequence(['greeting','reply','question_what','answer_what','question_when','answer_when','question_where','answer_where','question_who','answer_who'])">Play Full Dialogue</button>
+              <button class="ghost-btn" onclick="stopAudio()">Stop Audio</button>
+            </div>
+            <div class="dialogue-lines">
+              ${dialogue1.map(lineBlock).join('')}
+            </div>
+          </div>
+          <div class="mini-card">
+            ${renderScene('talk')}
+            <h3>Listen for four things</h3>
+            <div class="info-list">
+              <div class="info-item">1. What is the school event this afternoon?</div>
+              <div class="info-item">2. When is the activity?</div>
+              <div class="info-item">3. Where is the activity?</div>
+              <div class="info-item">4. Who can join the activity?</div>
+            </div>
+            <div class="mini-note">Students do not speak yet. They first connect each question word with one kind of information.</div>
+            ${nav(0,2)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheckOneA(){
+      return `
+        <div class="content-grid">
+          <div class="question-card">
+            <div class="question-label">Check 1</div>
+            <h3>What is the school event this afternoon?</h3>
+            ${choiceButtons('q1', ['It is the English reading day activity.', 'It is the school sports day activity.', 'It is the class music show.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q1', 0, 'Correct. It is the English reading day activity.', 'Try again. Listen for the event name.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q1')}
+          </div>
+          <div class="question-card">
+            <div class="question-label">Check 2</div>
+            <h3>When is the activity?</h3>
+            ${choiceButtons('q2', ['It starts at one thirty in the afternoon.', 'It starts at two thirty in the afternoon.', 'It starts at three thirty in the afternoon.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q2', 1, 'Correct. It starts at two thirty in the afternoon.', 'Try again. Listen for the time.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q2')}
+          </div>
+        </div>
+        ${nav(1,3)}
+      `;
+    }
+
+    function renderCheckOneB(){
+      return `
+        <div class="content-grid">
+          <div class="question-card">
+            <div class="question-label">Check 3</div>
+            <h3>Where is the activity?</h3>
+            ${choiceButtons('q3', ['It is in the classroom.', 'It is in the school library.', 'It is in the art room.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q3', 1, 'Correct. It is in the school library.', 'Try again. Listen for the place.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q3')}
+          </div>
+          <div class="question-card">
+            <div class="question-label">Check 4</div>
+            <h3>Who can join the activity?</h3>
+            ${choiceButtons('q4', ['Only the reading club can join it.', 'All Grade Eight students can join it.', 'Only the teachers can join it.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q4', 1, 'Correct. All Grade Eight students can join it.', 'Try again. Listen to who can join.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q4')}
+          </div>
+        </div>
+        ${nav(2,4)}
+      `;
+    }
+
+    function renderGrammarOne(){
+      return `
+        <div class="grammar-wrap">
+          <div class="grammar-card large-grammar">
+            <div class="badge">Grammar point 1</div>
+            <h2>Question words ask for different information</h2>
+            <div class="grammar-grid-better">
+              <div class="grammar-mini-box">
+                <h3>What</h3>
+                <p>What is the school event this afternoon?</p>
+                <p class="grammar-answer">It is the English reading day activity.</p>
+              </div>
+              <div class="grammar-mini-box">
+                <h3>When</h3>
+                <p>When is the activity?</p>
+                <p class="grammar-answer">It starts at two thirty in the afternoon.</p>
+              </div>
+              <div class="grammar-mini-box">
+                <h3>Where</h3>
+                <p>Where is the activity?</p>
+                <p class="grammar-answer">It is in the school library.</p>
+              </div>
+              <div class="grammar-mini-box">
+                <h3>Who</h3>
+                <p>Who can join the activity?</p>
+                <p class="grammar-answer">All Grade Eight students can join it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="focus-box">
+            <h3>Remember</h3>
+            <p>Students answer with one full sentence. The answer gives the exact information from the question.</p>
+            ${nav(3,5)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDialogueTwo(){
+      return `
+        <div class="two-col">
+          <div class="dialogue-card">
+            <div class="badge">Dialogue 2</div>
+            <h2>Go, reason, and bring</h2>
+            <p class="subtext">This part adds personal choice. Students hear a full yes answer, a reason with because, and a future plan with will.</p>
+            <div class="button-row">
+              <button class="primary-btn" onclick="playSequence(['question_join','answer_join','question_reason','answer_reason','question_bring','answer_bring'])">Play Full Dialogue</button>
+              <button class="ghost-btn" onclick="stopAudio()">Stop Audio</button>
+            </div>
+            <div class="dialogue-lines">
+              ${dialogue2.map(lineBlock).join('')}
+            </div>
+          </div>
+          <div class="mini-card">
+            <h3>Listen for three things</h3>
+            <div class="info-list">
+              <div class="info-item">1. Will the student go to the activity?</div>
+              <div class="info-item">2. Why does the student want to go?</div>
+              <div class="info-item">3. What will the student bring?</div>
+            </div>
+            <div class="mini-note">Students now move from simple facts to personal choice, reason, and future action.</div>
+            ${nav(4,6)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheckTwoA(){
+      return `
+        <div class="content-grid">
+          <div class="question-card">
+            <div class="question-label">Check 5</div>
+            <h3>Will the student go to the activity?</h3>
+            ${choiceButtons('q5', ['Yes, the student will go with classmates.', 'No, the student will stay at home.', 'The dialogue does not say.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q5', 0, 'Correct. Yes, the student will go with classmates.', 'Try again. Listen to the answer after the question.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q5')}
+          </div>
+          <div class="question-card">
+            <div class="question-label">Check 6</div>
+            <h3>Why does the student want to go?</h3>
+            ${choiceButtons('q6', ['Because the student wants to read and share books.', 'Because the student wants to buy new shoes.', 'Because the student wants to play basketball.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q6', 0, 'Correct. The student wants to read and share books.', 'Try again. Listen for the reason after “Because”.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q6')}
+          </div>
+        </div>
+        ${nav(5,7)}
+      `;
+    }
+
+    function renderCheckTwoB(){
+      return `
+        <div class="content-grid single-center">
+          <div class="question-card narrow-card">
+            <div class="question-label">Check 7</div>
+            <h3>What will the student bring?</h3>
+            ${choiceButtons('q7', ['A favorite story book.', 'A football and some water.', 'A map and a ruler.'])}
+            <div class="button-row top-gap">
+              <button class="primary-btn" onclick="checkAnswer('q7', 0, 'Correct. The student will bring a favorite story book.', 'Try again. Listen for the thing the student will bring.')">Check Answer</button>
+            </div>
+            ${feedbackBox('q7')}
+          </div>
+        </div>
+        ${nav(6,8)}
+      `;
+    }
+
+    function renderGrammarTwo(){
+      return `
+        <div class="grammar-wrap">
+          <div class="grammar-card large-grammar">
+            <div class="badge">Grammar point 2</div>
+            <h2>Will asks about plan. Because gives a reason.</h2>
+            <div class="grammar-grid-better">
+              <div class="grammar-mini-box">
+                <h3>Will + plan</h3>
+                <p>Will you go to the activity?</p>
+                <p class="grammar-answer">Yes, I will go with my classmates.</p>
+              </div>
+              <div class="grammar-mini-box">
+                <h3>Why + reason</h3>
+                <p>Why do you want to go?</p>
+                <p class="grammar-answer">Because I want to read and share books.</p>
+              </div>
+              <div class="grammar-mini-box full-width-box">
+                <h3>What will + future action</h3>
+                <p>What will you bring?</p>
+                <p class="grammar-answer">I will bring my favorite story book.</p>
+              </div>
+            </div>
+          </div>
+          <div class="focus-box">
+            <h3>Remember</h3>
+            <p><strong>Will</strong> is for a plan. <strong>Because</strong> gives the reason. Students can answer with one complete sentence.</p>
+            ${nav(7,9)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPractice(){
+      return `
+        <div class="practice-layout">
+          <div class="practice-card">
+            <div class="badge">Short practice</div>
+            <h2>Say the answer in a full sentence</h2>
+            <div class="practice-row">
+              <div class="practice-q">Where is the activity?</div>
+              <div class="practice-a">It is in the school library.</div>
+            </div>
+            <div class="practice-row">
+              <div class="practice-q">Why do you want to go?</div>
+              <div class="practice-a">Because I want to read and share books.</div>
+            </div>
+            <div class="practice-row">
+              <div class="practice-q">What will you bring?</div>
+              <div class="practice-a">I will bring my favorite story book.</div>
+            </div>
+          </div>
+          <div class="practice-side">
+            <div class="mini-art-row"><div class="mini-art">🗓️</div><div class="mini-art">📍</div><div class="mini-art">🗣️</div></div>
+            <h3>Try it aloud</h3>
+            <div class="mini-note">Read the question. Pause. Then say the full answer. Keep the same grammar pattern.</div>
+            ${nav(8,10)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRolePlay(){
+      return `
+        <div class="roleplay-wrap">
+          <div class="role-card">
+            <div class="mini-art-row"><div class="mini-art">👧</div><div class="mini-art">👦</div><div class="mini-art">🎒</div></div>
+            <div class="badge">Role play</div>
+            <h2>Use the dialogue pattern with a partner</h2>
+            <div class="role-grid">
+              <div class="role-box">
+                <h3>Student A</h3>
+                <ul>
+                  <li>Good morning, Tom.</li>
+                  <li>What is the school event this afternoon?</li>
+                  <li>When is the activity?</li>
+                  <li>Where is the activity?</li>
+                  <li>Who can join the activity?</li>
+                  <li>Will you go to the activity?</li>
+                  <li>Why do you want to go?</li>
+                  <li>What will you bring?</li>
+                </ul>
+              </div>
+              <div class="role-box">
+                <h3>Student B</h3>
+                <ul>
+                  <li>Good morning, Lily.</li>
+                  <li>It is the English reading day activity.</li>
+                  <li>It starts at two thirty in the afternoon.</li>
+                  <li>It is in the school library.</li>
+                  <li>All Grade Eight students can join it.</li>
+                  <li>Yes, I will go with my classmates.</li>
+                  <li>Because I want to read and share books.</li>
+                  <li>I will bring my favorite story book.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="secondary-btn" onclick="playSequence(['greeting','reply','question_what','answer_what','question_when','answer_when','question_where','answer_where','question_who','answer_who'])">Replay Dialogue 1</button>
+              <button class="secondary-btn" onclick="playSequence(['question_join','answer_join','question_reason','answer_reason','question_bring','answer_bring'])">Replay Dialogue 2</button>
+            </div>
+          </div>
+          ${nav(9,11)}
+        </div>
+      `;
+    }
+
+    function renderFinish(){
+      return `
+        <div class="finish-wrap">
+          <div class="finish-card">
+            <div class="badge">Well done</div>
+            ${renderScene('finish')}
+            <h2>You finished the lesson.</h2>
+            <p class="subtext">Now listen again and answer with full sentences.</p>
+            <div class="summary-list">
+              <div class="summary-item"><strong>What:</strong> It is the English reading day activity.</div>
+              <div class="summary-item"><strong>When:</strong> It starts at two thirty in the afternoon.</div>
+              <div class="summary-item"><strong>Where:</strong> It is in the school library.</div>
+              <div class="summary-item"><strong>Who:</strong> All Grade Eight students can join it.</div>
+              <div class="summary-item"><strong>Go:</strong> Yes, I will go with my classmates.</div>
+              <div class="summary-item"><strong>Why:</strong> Because I want to read and share books.</div>
+              <div class="summary-item"><strong>Bring:</strong> I will bring my favorite story book.</div>
+            </div>
+            <div class="button-row">
+              <button class="secondary-btn" onclick="playSequence(['greeting','reply','question_what','answer_what','question_when','answer_when','question_where','answer_where','question_who','answer_who'])">Replay Dialogue 1</button>
+              <button class="secondary-btn" onclick="playSequence(['question_join','answer_join','question_reason','answer_reason','question_bring','answer_bring'])">Replay Dialogue 2</button>
+              <button class="primary-btn" onclick="goTo(0)">Back to Home</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBody(){
+      switch(currentPage){
+        case 0: return renderHome();
+        case 1: return renderDialogueOne();
+        case 2: return renderCheckOneA();
+        case 3: return renderCheckOneB();
+        case 4: return renderGrammarOne();
+        case 5: return renderDialogueTwo();
+        case 6: return renderCheckTwoA();
+        case 7: return renderCheckTwoB();
+        case 8: return renderGrammarTwo();
+        case 9: return renderPractice();
+        case 10: return renderRolePlay();
+        case 11: return renderFinish();
+        default: return renderHome();
+      }
+    }
+
+    function render(){
+      const app = document.getElementById('app');
+      const progress = ((currentPage + 1) / pages) * 100;
+      app.innerHTML = `
+        <div class="topbar">
+          <div class="toprow">
+            <p class="lesson-title">Grade 8 English: School Event Talk</p>
+            <p class="page-tag">Page ${currentPage + 1} / ${pages}</p>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
+        </div>
+        <div class="page">${renderBody()}</div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
